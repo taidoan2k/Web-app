@@ -3,43 +3,159 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snake</title>
+    <title>Luna Studio Nails</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main class="app">
-      <section class="panel">
-        <div class="panel__header">
+    <header class="topbar">
+      <a class="brand" href="#home">
+        <span class="brand__mark">L</span>
+        <span>
+          <strong>Luna Studio Nails</strong>
+          <small>Modern manicures in Brooklyn</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#booking">Book Online</a>
+        <a href="#experience">Experience</a>
+      </nav>
+    </header>
+
+    <main id="home" class="page-shell">
+      <section class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">Online Booking Open</p>
+          <h1>Fresh sets, calm energy, and a booking flow that takes under a minute.</h1>
+          <p class="hero-copy">
+            Browse the full service menu, choose your artist, and lock in your
+            next manicure or pedicure online.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#booking">Book an appointment</a>
+            <a class="button button--secondary" href="#services">View the menu</a>
+          </div>
+          <div id="hero-stats" class="hero-stats"></div>
+        </div>
+
+        <aside class="hero__spotlight">
+          <p class="eyebrow">Studio highlights</p>
+          <div id="highlight-list" class="highlight-list"></div>
+        </aside>
+      </section>
+
+      <section id="services" class="section">
+        <div class="section__header">
           <div>
-            <p class="eyebrow">Classic Arcade</p>
-            <h1>Snake</h1>
+            <p class="eyebrow">Service Menu</p>
+            <h2>Choose your next appointment</h2>
           </div>
-          <div class="scoreboard">
-            <span>Score</span>
-            <strong id="score">0</strong>
+          <div id="service-filters" class="filter-row" aria-label="Service filters"></div>
+        </div>
+        <div id="service-grid" class="service-grid"></div>
+      </section>
+
+      <section class="experience-band" id="experience">
+        <div class="experience-band__copy">
+          <p class="eyebrow">Why clients return</p>
+          <h2>Thoughtful nail care with editorial-level finish.</h2>
+          <p>
+            From structured gel overlays to restorative pedicures, every service
+            includes shaping, detail work, and an unrushed finish.
+          </p>
+        </div>
+        <div id="experience-cards" class="experience-cards"></div>
+      </section>
+
+      <section id="booking" class="booking-layout">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Book Online</p>
+            <h2>Reserve your appointment</h2>
           </div>
+          <p class="section-note">Choose one or more services and submit your request instantly.</p>
         </div>
 
-        <div class="status-row">
-          <p id="status">Press an arrow key or WASD to start.</p>
-          <div class="actions">
-            <button id="pause-button" type="button">Pause</button>
-            <button id="restart-button" type="button">Restart</button>
-          </div>
-        </div>
+        <div class="booking-layout__grid">
+          <section class="booking-panel">
+            <form id="booking-form" class="booking-form">
+              <div class="field-grid">
+                <label class="field">
+                  <span>Name</span>
+                  <input id="guest-name" name="name" type="text" placeholder="Your full name" required />
+                </label>
+                <label class="field">
+                  <span>Phone</span>
+                  <input id="guest-phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
+                </label>
+              </div>
 
-        <div
-          id="board"
-          class="board"
-          role="grid"
-          aria-label="Snake game board"
-        ></div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Date</span>
+                  <input id="booking-date" name="date" type="date" required />
+                </label>
+                <label class="field">
+                  <span>Time</span>
+                  <select id="booking-time" name="time"></select>
+                </label>
+              </div>
 
-        <div class="controls" aria-label="Touch controls">
-          <button class="control control--up" data-direction="up" type="button">Up</button>
-          <button class="control control--left" data-direction="left" type="button">Left</button>
-          <button class="control control--down" data-direction="down" type="button">Down</button>
-          <button class="control control--right" data-direction="right" type="button">Right</button>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Preferred artist</span>
+                  <select id="booking-artist" name="artist"></select>
+                </label>
+                <label class="field">
+                  <span>Contact preference</span>
+                  <select id="contact-method" name="contactMethod">
+                    <option value="Text">Text</option>
+                    <option value="Call">Call</option>
+                    <option value="Email">Email</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Selected services</span>
+                <div id="selected-services" class="selected-services"></div>
+              </label>
+
+              <label class="field">
+                <span>Notes</span>
+                <textarea
+                  id="booking-notes"
+                  name="notes"
+                  rows="4"
+                  placeholder="Special requests, removal needed, or inspiration details"
+                ></textarea>
+              </label>
+
+              <div class="booking-actions">
+                <button id="clear-booking" class="button button--secondary" type="button">
+                  Clear
+                </button>
+                <button class="button button--primary" type="submit">
+                  Request booking
+                </button>
+              </div>
+            </form>
+
+            <p id="booking-message" class="booking-message" aria-live="polite"></p>
+          </section>
+
+          <aside class="summary-panel">
+            <div class="summary-panel__card">
+              <p class="eyebrow">Booking Summary</p>
+              <h3 id="summary-title">Select services to begin</h3>
+              <div id="summary-lines" class="summary-lines"></div>
+            </div>
+
+            <div class="summary-panel__card">
+              <p class="eyebrow">Latest Request</p>
+              <div id="latest-booking" class="latest-booking"></div>
+            </div>
+          </aside>
         </div>
       </section>
     </main>
